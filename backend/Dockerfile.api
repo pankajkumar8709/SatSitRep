@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-noto-core fonts-noto-ui-core \
+    fonts-ibm-plex libcairo2 shared-mime-info \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -u 1000 app
+WORKDIR /srv
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY --chown=app:app app ./app
+USER app
+ENV PORT=7860
+EXPOSE 7860
+CMD ["sh", "-c", "uvicorn app.api.main:app --host 0.0.0.0 --port ${PORT}"]

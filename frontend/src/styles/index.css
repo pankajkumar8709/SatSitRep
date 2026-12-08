@@ -1,0 +1,73 @@
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #07131f; --navy: #0b1f33; --navy-2: #12304d; --hair: #24465f; --teal: #0e7c86; --teal-hi: #37c2cc;
+  --amber: #f28c28; --red: #e5483a; --water: #2f6fde; --paper: #eaf2f5; --mute: #8fa6b8;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--ink); color: var(--paper); font-family: "IBM Plex Sans", "Noto Sans Devanagari", sans-serif;
+  font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+html[lang="hi"] body { font-family: "Noto Sans Devanagari", "IBM Plex Sans", sans-serif; line-height: 1.6; }
+html[lang="hi"] .font-display { font-family: "Noto Sans Devanagari", "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: 0; }
+
+*:focus-visible { outline: 2px solid var(--teal-hi); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--teal); color: #fff; }
+.num { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+
+/* Gauge plate: dark plate, hairline border, bracket corners */
+.plate { position: relative; background: var(--navy); border: 1px solid var(--hair); }
+.plate::before, .plate::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid var(--teal-hi); pointer-events: none; transition: border-color 240ms var(--ease); }
+.plate::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.plate::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.plate[data-active="true"] { border-color: var(--teal-hi); box-shadow: inset 0 0 0 1px var(--teal); }
+.plate[data-tone="amber"]::before, .plate[data-tone="amber"]::after { border-color: var(--amber); }
+.plate[data-tone="red"]::before, .plate[data-tone="red"]::after { border-color: var(--red); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 4px;
+  border: 1px solid var(--hair); background: var(--navy-2); font-weight: 500; cursor: pointer; transition: background 120ms var(--ease), border-color 120ms var(--ease); }
+.btn:hover:not(:disabled) { border-color: var(--teal-hi); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #12939f; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 6px; border-radius: 3px; border: 1px solid var(--hair);
+  font: 500 11px "IBM Plex Mono", monospace; color: var(--teal-hi); background: rgba(14,124,134,0.12); cursor: pointer; }
+.chip:hover { border-color: var(--teal-hi); }
+
+.skeleton { background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 50%, var(--navy) 100%); background-size: 200% 100%; animation: sweep 1.4s linear infinite; border-radius: 4px; }
+@keyframes sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Scan line (SAR swath) */
+.scan { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--teal-hi); box-shadow: 0 0 0 1px rgba(55,194,204,0.25); pointer-events: none; z-index: 5;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 14px, var(--ink) 14px 16px); }
+
+.contour { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><g fill='none' stroke='%2337C2CC' stroke-opacity='0.07' stroke-width='1'><path d='M0 300 C100 250 160 330 260 290 S420 200 600 260'/><path d='M0 270 C100 220 160 300 260 262 S420 172 600 230'/><path d='M0 240 C100 190 160 270 260 234 S420 144 600 200'/><path d='M0 210 C100 160 160 240 260 206 S420 116 600 170'/><path d='M0 180 C100 130 160 210 260 178 S420 88 600 140'/><path d='M0 150 C100 100 160 180 260 150 S420 60 600 110'/><path d='M0 120 C100 70 160 150 260 122 S420 32 600 80'/></g></svg>"); background-size: 600px 400px; }
+
+@keyframes marquee { to { background-position: 32px 0; } }
+@keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+
+.maplibregl-ctrl-attrib { background: rgba(7,19,31,0.8) !important; color: var(--mute) !important; font-size: 11px; }
+.maplibregl-ctrl-attrib a { color: var(--teal-hi) !important; }
+.maplibregl-popup-content { background: var(--navy) !important; color: var(--paper) !important; border: 1px solid var(--hair); border-radius: 4px !important; padding: 8px 10px !important; font-size: 14px; }
+.maplibregl-popup-tip { border-top-color: var(--navy) !important; border-bottom-color: var(--navy) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+.lite *, .lite *::before, .lite *::after { animation: none !important; }

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: satsitrep-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements-api.txt
+    startCommand: uvicorn app.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: WARM_REACH
+        value: "0"
+      - key: CLIENT_IP_HEADER
+        value: true-client-ip
+      - key: GROQ_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      # Secrets and per-account values: Render asks for these when you create the Blueprint.
+      - key: DATABASE_URL_API
+        sync: false
+      - key: DATABASE_URL_COPILOT
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ACCESS_CODE
+        sync: false

@@ -1,0 +1,17 @@
+.env
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/cache/
+*.tif
+.venv*/
+
+# Planning and working notes stay local; README.md is kept for GitHub
+*.md
+!README.md
+
+# local logs
+*.log

@@ -1,0 +1,12 @@
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+pydantic==2.*
+sqlalchemy==2.*
+psycopg[binary]==3.2.*
+openai==1.*
+sqlglot==25.*
+weasyprint==62.*
+slowapi==0.1.9
+orjson==3.*
+httpx==0.27.*
+pydyf<0.11   # weasyprint 62 breaks with pydyf 0.11+

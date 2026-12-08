@@ -1,0 +1,12 @@
+-r requirements-api.txt
+pytest
+ruff
+networkx
+python-igraph
+numpy
+scipy
+shapely>=2
+requests
+rasterio
+pyproj
+pystac-client

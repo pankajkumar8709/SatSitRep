@@ -1,0 +1,15 @@
+-r requirements-api.txt
+numpy<2.4  # pysheds uses np.in1d, removed in numpy 2.4
+scipy
+scikit-image
+rasterio
+shapely>=2
+geopandas
+pyproj
+pystac-client
+requests
+python-igraph
+networkx
+pysheds
+pytest
+ruff
